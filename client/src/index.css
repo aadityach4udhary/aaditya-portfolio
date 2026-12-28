@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme (optional toggle) */
+:root {
+  --bg: #ffffff;
+  --surface: #f8f8fa;
+  --surface-elevated: #ffffff;
+  --surface-hover: #f1f1f4;
+  --border: #e4e4e7;
+  --border-hover: #d4d4d8;
+  --ink: #18181b;
+  --ink-hover: #27272a;
+  --ink-foreground: #fafafa;
+  --text-secondary: #3f3f46;
+  --text-muted: #71717a;
+  --accent: #3b82f6;
+  --accent-bright: #2563eb;
+  --accent-soft: #dbeafe;
+  --nav-bg: rgba(255, 255, 255, 0.96);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* Dark theme (default — obsidian + subtle light-blue atmosphere) */
+.dark {
+  --bg: #09090b;
+  --surface: #121215;
+  --surface-elevated: #18181b;
+  --surface-hover: #1e1e23;
+  --border: #27272a;
+  --border-hover: #3f3f46;
+  --ink: #e4e4e7;
+  --ink-hover: #d4d4d8;
+  --ink-foreground: #09090b;
+  --text-secondary: #d4d4d8;
+  --text-muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-bright: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --nav-bg: rgba(14, 14, 17, 0.96);
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Google Sans Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 0.825rem;
+  --text-sm: 0.9625rem;
+  --text-base: 1.1rem;
+  --text-lg: 1.2375rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.65rem;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--border);
+  --color-line-hover: var(--border-hover);
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-body: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-soft: var(--accent-soft);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+.site-nav {
+  background-color: var(--nav-bg);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Subtle light-blue atmospheric backdrop with seamless bottom merge */
+.ember-horizon {
+  background:
+    radial-gradient(85% 65% at 50% 35%, rgba(147, 197, 253, 0.15) 0%, rgba(96, 165, 250, 0.09) 38%, rgba(59, 130, 246, 0.03) 62%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+}
+
+:root:not(.dark) .ember-horizon {
+  background:
+    radial-gradient(85% 65% at 50% 35%, rgba(147, 197, 253, 0.34) 0%, rgba(191, 219, 254, 0.22) 42%, transparent 78%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+}
+
+.ember-glow-orb {
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.16) 0%, rgba(96, 165, 250, 0.08) 46%, transparent 72%);
+}
+
+:root:not(.dark) .ember-glow-orb {
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.28) 0%, rgba(191, 219, 254, 0.14) 48%, transparent 72%);
+}
+
+.ember-footer {
+  background:
+    radial-gradient(85% 90% at 50% 115%, rgba(96, 165, 250, 0.12) 0%, rgba(18, 21, 28, 0.45) 48%, transparent 76%);
+}
+
+:root:not(.dark) .ember-footer {
+  background:
+    radial-gradient(85% 90% at 50% 115%, rgba(147, 197, 253, 0.24) 0%, transparent 72%);
+}
+
+/* TasteSkill.dev inspired animations */
+@keyframes hero-sunrise {
+  0% {
+    opacity: 0.2;
+    transform: translateY(18%) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-breathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.94;
+    transform: translate(2%, -3%) scale(1.06);
+  }
+}
+
+@keyframes hero-word {
+  0% {
+    opacity: 0;
+    transform: translateY(110%) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shot-wipe {
+  0% {
+    opacity: 0.25;
+    clip-path: inset(0 0 0 18%);
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-sunrise {
+    animation: hero-sunrise 950ms var(--ease-out-quart) both;
+  }
+  .anim-breathe {
+    animation: hero-breathe 9s ease-in-out infinite;
+  }
+  .anim-word-wrap {
+    display: inline-block;
+    overflow: clip;
+    vertical-align: top;
+    margin: -0.08em -0.04em -0.14em;
+    padding: 0.08em 0.04em 0.14em;
+  }
+  .anim-word {
+    display: inline-block;
+    animation: hero-word 680ms var(--ease-out-quart) both;
+  }
+  .anim-word-2 {
+    animation-delay: 85ms;
+  }
+  .anim-rise {
+    animation: hero-rise 620ms var(--ease-out-quart) 140ms both;
+  }
+  .anim-rise-2 {
+    animation: hero-rise 620ms var(--ease-out-quart) 220ms both;
+  }
+  .anim-rise-3 {
+    animation: hero-rise 680ms var(--ease-out-quart) 300ms both;
+  }
+  .anim-shot-wipe {
+    animation: shot-wipe 420ms var(--ease-out-quart) both;
+  }
+
+  .reveal-section {
+    animation: hero-rise 520ms var(--ease-out-quart) 120ms both;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.footer-watermark-text {
+  font-size: clamp(4.75rem, 19vw, 13.5rem);
+  background: linear-gradient(
+    180deg,
+    rgba(244, 247, 251, 0.13) 0%,
+    rgba(147, 197, 253, 0.07) 60%,
+    transparent 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root:not(.dark) .footer-watermark-text {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 20, 28, 0.11) 0%,
+    rgba(59, 130, 246, 0.06) 60%,
+    transparent 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
